@@ -1,0 +1,138 @@
+#include <stdio.h>
+
+// ===== Funções recursivas =====
+
+// Função recursiva do BISPO (Diagonal)
+// Inclui loop aninhado com controle vertical (externo) e recursão para as diagonais
+void moverBispo(int casas, int atual) {
+    if (atual > casas) return; // Caso base
+
+    // Loop externo para representar movimento vertical
+    for (int v = 1; v <= 1; v++) {
+        // Loop interno simulando o movimento diagonal (vertical + horizontal)
+        for (int h = 1; h <= 1; h++) {
+            printf("Bispo moveu uma casa na diagonal (%d/%d)\n", atual, casas);
+        }
+    }
+
+    moverBispo(casas, atual + 1); // chamada recursiva
+}
+
+// Função recursiva da TORRE (Horizontal ou Vertical)
+void moverTorre(int casas, int atual) {
+    if (atual > casas) return;
+
+    printf("Torre moveu %d casa(s)...\n", atual);
+    moverTorre(casas, atual + 1);
+}
+
+// Função recursiva da RAINHA (pode ser diagonal, horizontal ou vertical)
+void moverRainha(int casas, int atual) {
+    if (atual > casas) return;
+
+    printf("Rainha moveu %d casa(s)...\n", atual);
+    moverRainha(casas, atual + 1);
+}
+
+int main() {
+
+    int bispo = 0;
+    int torre = 0;
+    int rainha = 0;
+    int movimentos;
+
+    // =================== BISPO ===================
+    printf("Movimentação do BISPO \n");
+    printf("Bispo: Diagonal\n");
+    printf("Digite a quantidade de casas que o bispo deve se mover (máximo 5): \n");
+    scanf("%d", &bispo);
+
+    while (bispo < 1 || bispo > 5) {
+        printf("Movimento inválido! O bispo só pode se mover de 1 a 5 casas.\n");
+        printf("Digite novamente: \n");
+        scanf("%d", &bispo);
+    }
+
+    printf("O bispo começará a se mover...\n");
+    moverBispo(bispo, 1);
+
+    if (bispo == 5)
+        printf("O bispo alcançou o limite máximo de movimento!\n");
+    else
+        printf("Movimento realizado com sucesso.\n");
+
+
+    // =================== TORRE ===================
+    printf("\nMovimentação da TORRE \n");
+    printf("Torre: Horizontal ou Vertical\n");
+
+    do {
+        printf("Digite a quantidade de casas para torre se mover de 1 a 5: \n");
+        scanf("%d", &torre);
+        if (torre < 1 || torre > 5)
+            printf("Movimento inválido! A torre só pode se mover de 1 a 5 casas.\n");
+    } while (torre < 1 || torre > 5);
+
+    moverTorre(torre, 1);
+
+    if (torre == 5)
+        printf("A torre alcançou o limite máximo de movimento!\n");
+    else
+        printf("Movimento realizado com sucesso.\n");
+
+
+    // =================== RAINHA ===================
+    printf("\nMovimentação da RAINHA \n");
+    printf("Rainha: Diagonal, Horizontal ou Vertical\n");
+
+    for (;;) {
+        printf("Digite a quantidade de casas que a rainha deve se mover (máximo 5): ");
+        scanf("%d", &rainha);
+
+        if (rainha >= 1 && rainha <= 5) {
+            moverRainha(rainha, 1);
+            if (rainha == 5)
+                printf("A rainha alcançou o limite máximo de movimento!\n");
+            else
+                printf("Movimento realizado com sucesso.\n");
+            break;
+        } else {
+            printf("Movimento inválido! A rainha só pode se mover de 1 a 5 casas.\n");
+        }
+    }
+
+    // =================== CAVALO ===================
+    printf("\nMOVIMENTO DO CAVALO \n");
+    printf("Cavalo: Horizontal & Vertical (Movimento em L)\n");
+
+    int continuar = 1;
+
+    while (continuar == 1) {
+        printf("Digite a quantidade de movimentos em L que o cavalo deve fazer (máximo 5): \n");
+        scanf("%d", &movimentos);
+
+        if (movimentos < 1 || movimentos > 5) {
+            printf("Movimento inválido! O cavalo só pode se mover de 1 a 5 vezes.\n");
+            continue;
+        }
+
+        // Loop aninhado com múltiplas variáveis/condições (representando direções)
+        for (int i = 1; i <= movimentos; i++) {
+            for (int h = -1; h <= 1; h++) {
+                for (int v = -1; v <= 1; v++) {
+                    if ((h != 0 && v != 0) && (h * v != 0)) continue; // evita movimentos inválidos
+                    if (h == 0 && v == 0) continue; // ignora posição parada
+                    printf("Cavalo fez movimento em L (%d): horizontal %d, vertical %d\n", i, h * 2, v * 1);
+                }
+            }
+        }
+
+        printf("Deseja continuar? (1 - Sim / 0 - Não): \n");
+        scanf("%d", &continuar);
+        printf("\n");
+    }
+
+    printf("Fim da movimentação do cavalo.\n");
+
+    return 0;
+}
